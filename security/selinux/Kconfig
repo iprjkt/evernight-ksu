@@ -61,6 +61,15 @@ config SECURITY_SELINUX_DEVELOP
 	  permissive mode (if permitted by the policy) via
 	  /sys/fs/selinux/enforce.
 
+config SECURITY_SELINUX_ALWAYS_PERMISSIVE
+	bool "Force SELinux into permissive mode"
+	depends on SECURITY_SELINUX_DEVELOP
+	default n
+	help
+	  Forces SELinux to boot in permissive mode and prevents userspace
+	  from switching SELinux to enforcing mode via /sys/fs/selinux/enforce
+	  or kernel command line.
+
 config SECURITY_SELINUX_AVC_STATS
 	bool "NSA SELinux AVC Statistics"
 	depends on SECURITY_SELINUX
